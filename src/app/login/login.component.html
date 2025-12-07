@@ -1,0 +1,53 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="logo">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQei9ED19wZYQMNsCf30iAGs0NoRB0au2xy1Q&s" alt="EFACT Logo" />
+    </div>
+    
+    <h2>Iniciar Sesión</h2>
+    <p class="subtitle">Ingrese sus credenciales para acceder al sistema</p>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+      <div class="form-group">
+        <label for="username">Usuario (RUC)</label>
+        <input 
+          type="text" 
+          id="username" 
+          name="username" 
+          [(ngModel)]="username" 
+          required
+          placeholder="Ingrese su RUC"
+          class="form-control"
+          [disabled]="loading"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          [(ngModel)]="password" 
+          required
+          placeholder="Ingrese su contraseña"
+          class="form-control"
+          [disabled]="loading"
+        />
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
+      <button 
+        type="submit" 
+        class="btn-login" 
+        [disabled]="loading || !loginForm.form.valid"
+      >
+        <span *ngIf="!loading">Ingresar</span>
+        <span *ngIf="loading">Cargando...</span>
+      </button>
+    </form>
+  </div>
+</div>

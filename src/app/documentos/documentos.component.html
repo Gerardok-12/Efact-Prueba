@@ -1,0 +1,81 @@
+<div class="container">
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQei9ED19wZYQMNsCf30iAGs0NoRB0au2xy1Q&s" alt="EFACT Logo" />
+      </div>
+      <div class="header-actions">
+        <span class="ticket-info">Ticket: {{ ticket }}</span>
+        <button class="btn-logout" (click)="logout()">
+          <span>Cerrar Sesión</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="content">
+    <div class="document-viewer">
+      <div class="viewer-header">
+        <h2>Visualizador de Comprobantes Electrónicos</h2>
+        <button class="btn-download" (click)="downloadDocument()">
+          <span>Descargar</span>
+        </button>
+      </div>
+
+      <div class="tabs">
+        <button 
+          class="tab" 
+          [class.active]="activeTab === 'pdf'"
+          (click)="setActiveTab('pdf')"
+        >
+          <span class="tab-icon">📄</span>
+          <span class="tab-label">PDF</span>
+        </button>
+        <button 
+          class="tab" 
+          [class.active]="activeTab === 'xml'"
+          (click)="setActiveTab('xml')"
+        >
+          <span class="tab-icon">📝</span>
+          <span class="tab-label">XML Firmado</span>
+        </button>
+        <button 
+          class="tab" 
+          [class.active]="activeTab === 'cdr'"
+          (click)="setActiveTab('cdr')"
+        >
+          <span class="tab-icon">✅</span>
+          <span class="tab-label">CDR</span>
+        </button>
+      </div>
+
+      <div class="viewer-content">
+        <div *ngIf="loading" class="loading">
+          <div class="spinner"></div>
+          <p>Cargando documento...</p>
+        </div>
+
+        <div *ngIf="error" class="error-box">
+          {{ error }}
+        </div>
+
+        <div *ngIf="!loading && !error">
+          <!-- PDF Viewer -->
+          <div *ngIf="activeTab === 'pdf' && pdfUrl" class="pdf-viewer">
+            <iframe [src]="pdfUrl" frameborder="0"></iframe>
+          </div>
+
+          <!-- XML Viewer -->
+          <div *ngIf="activeTab === 'xml' && xmlContent" class="xml-viewer">
+            <pre><code>{{ xmlContent }}</code></pre>
+          </div>
+
+          <!-- CDR Viewer -->
+          <div *ngIf="activeTab === 'cdr' && cdrContent" class="xml-viewer">
+            <pre><code>{{ cdrContent }}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

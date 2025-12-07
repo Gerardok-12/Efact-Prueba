@@ -1,0 +1,11 @@
+{
+  "/api": {
+    "target": "https://odin-dev.efact.pe/api-efact-ose",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api": ""
+    },
+    "logLevel": "debug"
+  }
+}
